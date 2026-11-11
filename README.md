@@ -19,10 +19,10 @@ once per day under a purchase agreement with a minimum and a maximum daily deliv
 
 | File | Content | Paper |
 |---|---|---|
-| `strategic_model.py` | Sizing MILP under perfect foresight | Sec. 3.2, Eqs. (2)–(16) |
-| `tactical_model.py` | Sequential block-wise operation, value of stored hydrogen | Sec. 3.3, Eqs. (17)–(19) |
+| `strategic_model.py` | Sizing MILP under perfect foresight | Sec. 3.2, Eqs. (2)–(17) |
+| `tactical_model.py` | Sequential block-wise operation, value of stored hydrogen | Sec. 3.3, Eqs. (17)–(20) |
 | `system.py` | System constraints shared by both models | Eqs. (5)–(16) |
-| `reference_cases.py` | Wind farm without hydrogen (Base, Curtail) | Sec. 3.4, Eqs. (20)–(22) |
+| `reference_cases.py` | Wind farm without hydrogen (Base, Curtail) | Sec. 3.4, Eqs. (21)–(23) |
 | `run_all.py` | Runs all scenarios and horizons (reproduces Tables 3–4, Figs. 2–5) | Sec. 4 |
 | `compressor_energy.py` | Compression energy 30 → 250 bar with CoolProp (parameter CE) | Sec. 2.3 |
 | `inputs.py` | Reading of parameters and time series | Sec. 3.1 |
@@ -79,9 +79,9 @@ python run_all.py --timeseries data/example_timeseries.csv --hours 96
 ```
 
 The results are written to `results/strategic_results.csv` (installed units, revenues,
-costs, profit and use of wind electricity per scenario, incl. Base and Curtail) and
+costs, profit and use of wind electricity per scenario, incl. Base and Curtail, and electrolyzer utilization) and
 `results/tactical_results.csv` (profit, shortfall penalty and share of the
-perfect-foresight profit for every scenario and foresight horizon). Add `--hourly` to
+perfect-foresight profit for every scenario, and foresight horizon). Add `--hourly` to
 also save the hourly operation of every run.
 
 Single runs:
@@ -111,7 +111,7 @@ seconds.
   ## Citation
 
   If you use this code, please cite the article above and this software.
-  The version used for the results in the article is v1.0.0,
+  The version used for the results in the article is v1.1.0,
   [doi:10.5281/zenodo.24013664](https://doi.org/10.5281/zenodo.24013664).
 
 ## Licence

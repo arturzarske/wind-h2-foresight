@@ -6,7 +6,7 @@ year is divided into consecutive, non-overlapping blocks of length L (the
 foresight horizon). Each block is solved as a linear program with perfect
 information inside the block and none beyond it; the storage level at the end
 of a block is the initial level of the next one. Hydrogen left in storage is
-valued at vs = PE-bar / EE, Eqs. (17)-(19).
+valued at vs = PE-bar / EE, Eqs. (18)-(20).
 
 Example (units as found by the strategic model):
     python tactical_model.py --max-delivery 4 --horizon 24 \
@@ -42,11 +42,11 @@ def solve_block(wind, price, par: Parameters, units: Units, hs_start: float, fir
     T = range(len(wind))
     hs = op.vars["hs"]
 
-    # (18) Hourly change in storage level, valued at vs in the objective
+    # (19) Hourly change in storage level, valued at vs in the objective
     dhs = m.addVars(T, lb=-GRB.INFINITY, name="dhs")
     m.addConstrs((dhs[i] == hs[i] - (hs[i - 1] if i > 0 else hs_start) for i in T), "dhs")
 
-    # (19) Block profit incl. fixed costs of the |I_b| hours and the value of stored hydrogen.
+    # (20) Block profit incl. fixed costs of the |I_b| hours and the value of stored hydrogen.
     # The fixed costs are constant here; they only make the block objectives add up to
     # an annual profit that is comparable with the strategic model.
     fixed = len(wind) * hourly_fixed_cost(par, units)

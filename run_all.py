@@ -59,6 +59,7 @@ def main() -> None:
         u = st.units
         print(f"{name:9s} strategic: {u.electrolyzers} ely, {u.compressors} comp, "
               f"{u.storage} storage, {u.fuel_cells} FC units | "
+              f"utilization {st.summary['electrolyzer_utilization_pct']:.1f} % | "
               f"profit {st.summary['profit'] / 1e6:.3f} MEUR")
         if a.hourly:
             st.hourly.to_csv(out / f"hourly_strategic_{_slug(name)}.csv", index=False)

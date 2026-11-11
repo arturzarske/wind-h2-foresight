@@ -3,7 +3,8 @@ Strategic model (Section 3.2): sizing under perfect foresight.
 
 Mixed-integer linear program that chooses the numbers of electrolyzer,
 compressor, storage and fuel cell units together with their hourly operation
-over the whole year, maximizing the annual profit, Eqs. (2)-(16).
+over the whole year, maximizing the annual profit, Eqs. (2)-(16). The
+electrolyzer utilization, Eq. (17), is reported as a result indicator.
 
 Example:
     python strategic_model.py --max-delivery 4
@@ -58,6 +59,8 @@ def solve_strategic(ts: TimeSeries, par: Parameters, max_delivery_t: float,
 
     units = u.as_ints()
     hourly = hourly_results(m, op, ts.wind, ts.price, first_hour=0)
+    ely_capacity = ts.hours * par.ely_capacity * units.electrolyzers   # N * EC * elyins
+    utilization = float(hourly["ee"].sum()) / ely_capacity if ely_capacity > 0 else 0.0
     summary = {
         "scenario": scenario_name(max_delivery_t),
         "max_delivery_t_per_day": max_delivery_t,
@@ -70,6 +73,9 @@ def solve_strategic(ts: TimeSeries, par: Parameters, max_delivery_t: float,
         "compressor_kg_per_h": units.compressors * par.comp_capacity * 1000.0 / MWH_PER_TONNE_H2,
         "storage_t": units.storage * par.stor_capacity / MWH_PER_TONNE_H2,
         "fuel_cell_MW_el": units.fuel_cells * par.fc_capacity * par.fc_efficiency,
+        # Electrolyzer utilization u, Eq. (17), and equivalent full-load hours
+        "electrolyzer_utilization_pct": 100.0 * utilization,
+        "electrolyzer_full_load_h": utilization * ts.hours,
         **summarize(hourly, par, units),
         "objective": m.ObjVal,
         "mip_gap": m.MIPGap,

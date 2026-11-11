@@ -1,5 +1,5 @@
 """
-Reference cases without hydrogen infrastructure (Section 3.4), Eqs. (20)-(22).
+Reference cases without hydrogen infrastructure (Section 3.4), Eqs. (21)-(23).
 
 Base    : all available wind power is sold, eg_i = P_i.
 Curtail : wind power may be curtailed; maximizing the profit curtails the whole
@@ -19,7 +19,7 @@ def reference_cases(ts: TimeSeries, par: Parameters) -> list[dict]:
     curtail = net < 0
     rows = []
     for name, eg in (("Base", ts.wind), ("Curtail", np.where(curtail, 0.0, ts.wind))):
-        profit = float((net * eg).sum())           # Eq. (20)
+        profit = float((net * eg).sum())           # Eq. (21)
         rows.append({
             "scenario": name,
             "revenue_hydrogen": 0.0,
