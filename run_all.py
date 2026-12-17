@@ -71,13 +71,21 @@ def main() -> None:
             rows.append(tr.summary)
             if a.hourly:
                 tr.hourly.to_csv(out / f"hourly_tactical_{_slug(name)}_L{L}.csv", index=False)
-        # Share of the perfect-foresight profit (L = N, i.e. one block for the whole year)
+                # Share of the perfect-foresight profit (L = N, i.e. one block for the whole year)
         pf = next((r["profit"] for r in rows if r["horizon_h"] >= ts.hours), st.summary["profit"])
         for r in rows:
             r["share_of_perfect_foresight_pct"] = 100.0 * r["profit"] / pf
+            # Share of the profit added by the hydrogen system (above Curtail) that is retained
+            r["incremental_recovery_pct"] = 100.0 * (r["profit"] - curtail_profit) / (pf - curtail_profit)
             print(f"{'':9s} L = {r['horizon_h']:5d} h: profit {r['profit'] / 1e6:.3f} MEUR "
-                  f"({r['share_of_perfect_foresight_pct']:5.1f} %), "
+                  f"({r['share_of_perfect_foresight_pct']:5.1f} % total, "
+                  f"{r['incremental_recovery_pct']:6.1f} % incremental), "
                   f"penalty {r['shortfall_penalty'] / 1e3:8.1f} kEUR")
+        # Shortest analysed horizon reaching 95 % of the perfect-foresight profit
+        st.summary["L95_total_h"] = _first_horizon(rows, "share_of_perfect_foresight_pct")
+        st.summary["L95_incremental_h"] = _first_horizon(rows, "incremental_recovery_pct")
+        print(f"{'':9s} L95: {st.summary['L95_total_h']} h (total), "
+              f"{st.summary['L95_incremental_h']} h (incremental)")
         # Consistency check (Section 4.2): with L = N the tactical model must
         # reproduce the profit of the strategic model.
         if abs(pf - st.summary["profit"]) > 1e-4 * max(1.0, abs(pf)):
@@ -89,6 +97,9 @@ def main() -> None:
     pd.DataFrame(tactical_rows).to_csv(out / "tactical_results.csv", index=False)
     print(f"\nResults written to {out.resolve()}")
 
+def _first_horizon(rows: list[dict], key: str, level: float = 95.0):
+    """Shortest analysed horizon at which `key` reaches `level` (rows sorted by horizon)."""
+    return next((r["horizon_h"] for r in rows if r[key] >= level), None)
 
 def _slug(name: str) -> str:
     return name.replace(" ", "").replace("(", "_").replace(")", "")
