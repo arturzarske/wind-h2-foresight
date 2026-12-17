@@ -38,8 +38,8 @@ max_delivery = [2.0, 4.0, 6.0, inf]
 [tactical]
 # Foresight horizons L (block lengths) in hours.
 horizons = [1, 2, 4, 6, 8, 12, 24, 48, 72, 120, 168, 336, 672, 1344, 2190, 4380, 8760]
-# Average electricity price before the grid fee for the value of stored hydrogen,
-# vs = average_price / EE, Eq. (17). Remove this line to use the mean of the price series.
+# Average electricity price (before the grid fee) for the value of stored hydrogen,
+# vs = (average_price - grid_fee) / EE, Eq. (18). Remove this line to use the mean of the price series.
 average_price = 42.945314207650156        # [PE-bar] EUR/MWh_el
 
 

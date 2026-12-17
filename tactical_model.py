@@ -6,7 +6,7 @@ year is divided into consecutive, non-overlapping blocks of length L (the
 foresight horizon). Each block is solved as a linear program with perfect
 information inside the block and none beyond it; the storage level at the end
 of a block is the initial level of the next one. Hydrogen left in storage is
-valued at vs = PE-bar / EE, Eqs. (18)-(20).
+valued at vs = (PE-bar - PG) / EE, Eqs. (18)-(20).
 
 Example (units as found by the strategic model):
     python tactical_model.py --max-delivery 4 --horizon 24 \

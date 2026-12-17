@@ -60,9 +60,9 @@ class Parameters:
                 max_delivery_t * MWH_PER_TONNE_H2)
 
     def storage_value(self, prices: np.ndarray) -> float:
-        """Value of stored hydrogen [vs] = PE-bar / EE, Eq. (18), in EUR/MWh_H2."""
+        """Value of stored hydrogen [vs] = (PE-bar - PG) / EE, Eq. (18), in EUR/MWh_H2."""
         avg = self.average_price if self.average_price is not None else float(np.mean(prices))
-        return avg / self.ely_efficiency
+        return (avg - self.grid_fee) / self.ely_efficiency
 
 
 def load_parameters(path: str | Path) -> Parameters:
