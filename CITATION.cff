@@ -2,20 +2,24 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the article and this software version."
 title: "Wind-hydrogen foresight models"
 type: software
-version: "1.1.0"
+version: "1.2.0"
+date-released: "2026-12-18"
 license: MIT
 abstract: >-
   Strategic MILP and tactical block-wise LP models for sizing and operating a
-  hydrogen system attached to a grid-connected wind farm under limited foresight.
+  hydrogen system attached to a grid-connected wind farm under limited foresight,
+  with shifted block boundaries, a rolling horizon, and sensitivity analyses of the
+  purchase agreement, the storage value and the hydrogen price.
 keywords:
   - wind-hydrogen system
   - electrolysis
   - foresight horizon
+  - rolling horizon
   - mixed-integer linear programming
 authors:
   - family-names: Zarske
     given-names: Artur
     affiliation: Uppsala University
     email: artur.zarske@angstrom.uu.se
-    orcid: "https://orcid.org/0009-0005-8661-7216"  
+    orcid: "https://orcid.org/0009-0005-8661-7216"
 repository-code: "https://github.com/arturzarske/wind-h2-foresight"
